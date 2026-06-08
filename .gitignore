@@ -1,0 +1,72 @@
+# Entornos virtuales
+
+.venv/
+venv/
+env/
+
+# Python
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Archivos compilados
+
+*.so
+*.pyd
+*.dll
+
+# Distribución / empaquetado
+
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter
+
+.ipynb_checkpoints/
+
+# VS Code
+
+.vscode/
+
+# PyCharm
+
+.idea/
+
+# Logs
+
+*.log
+
+# Variables de entorno
+
+.env
+.env.*
+
+# Archivos de sistema
+
+.DS_Store
+Thumbs.db
+
+# Coverage y testing
+
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Archivos temporales
+
+tmp/
+temp/
+
+# Datos generados (opcional)
+
+outputs/
+data/
+
+# Parquet, CSV y otros artefactos generados (opcional)
+
+*.parquet
+*.feather
+*.csv

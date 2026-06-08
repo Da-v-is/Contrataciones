@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard SEACE 2025</title>
+  <style>
+    :root { color-scheme: light; --bg:#0f172a; --panel:#111827; --panel2:#1f2937; --text:#e5eefb; --muted:#cbd5e1; --accent:#38bdf8; --good:#4ade80; --warn:#f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Arial, Helvetica, sans-serif; background: linear-gradient(160deg, #020617 0%, #111827 45%, #172554 100%); color: var(--text); }
+    .shell { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    h1, h2, h3 { margin-top:0; }
+    .hero { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-bottom:18px; }
+    .badge { display:inline-block; padding:6px 10px; border-radius:999px; background: rgba(56,189,248,.15); color:#bae6fd; font-size:12px; text-transform:uppercase; letter-spacing:.12em; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:16px; margin-bottom:18px; }
+    .card { background: rgba(15,23,42,.82); border:1px solid rgba(148,163,184,.18); border-radius:18px; padding:16px; box-shadow: 0 14px 30px rgba(15,23,42,.35); }
+    .metric { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+    .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+    .two-col { display:grid; grid-template-columns: 1.1fr .9fr; gap:16px; }
+    .bar-row { display:grid; gap:8px; margin-top:10px; }
+    .bar-label { display:flex; justify-content:space-between; font-size: 13px; color: var(--muted); }
+    .bar-track { width:100%; height:10px; border-radius:999px; background: rgba(148,163,184,.16); overflow:hidden; }
+    .bar-fill { height:100%; border-radius:999px; background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    table { width:100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding:10px; text-align:left; border-bottom:1px solid rgba(148,163,184,.12); vertical-align: top; }
+    th { color: #bfdbfe; text-transform: uppercase; letter-spacing:.08em; font-size:11px; }
+    .muted { color: var(--muted); }
+    .small { font-size:12px; }
+    .pill { display:inline-block; padding:4px 8px; border-radius:999px; background: rgba(74,222,128,.12); color:#bbf7d0; font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="hero">
+      <div>
+        <div class="badge">Dashboard local</div>
+        <h1 style="margin:10px 0 6px; font-size: 32px;">SEACE 2025 · Análisis de Adjudicaciones</h1>
+        <p class="muted" style="margin:0; max-width:780px;">Vista rápida de adjudicaciones, montos, proveedores y detección de outliers.</p>
+      </div>
+      <div class="card" style="min-width:290px;">
+        <div class="label">Estado</div>
+        <div class="metric" id="statusValue">Listo</div>
+        <div class="small muted">Última actualización: <span id="lastUpdate">—</span></div>
+      </div>
+    </div>
+
+    <section class="grid" id="metrics"></section>
+
+    <section class="two-col">
+      <article class="card">
+        <h2>Histograma · Montos Adjudicados</h2>
+        <div id="histAward"></div>
+      </article>
+      <article class="card">
+        <h2>Top Proveedores por Monto</h2>
+        <div id="categoryBars"></div>
+      </article>
+    </section>
+
+    <section class="two-col" style="margin-top:16px;">
+      <article class="card">
+        <h2>Top Entidades Compradoras</h2>
+        <div id="buyersTable"></div>
+      </article>
+      <article class="card">
+        <h2>Outliers Detectados</h2>
+        <div id="anomalyList"></div>
+      </article>
+    </section>
+
+    <section class="two-col" style="margin-top:16px;">
+      <article class="card">
+        <h2>Top Proveedores (Tabla)</h2>
+        <div id="proveedoresTable"></div>
+      </article>
+      <article class="card">
+        <h2>Información del Dataset</h2>
+        <div class="small muted" style="line-height:1.6;">
+          <p><strong>Fuente:</strong> SEACE 2025</p>
+          <p><strong>Archivos:</strong> df_adjudicaciones.csv, outliers_award_amount.csv, reporte_calidad.csv</p>
+          <p><strong>Formato:</strong> CSV con datos de adjudicaciones públicas</p>
+          <p><strong>Moneda:</strong> Soles (S/)</p>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
